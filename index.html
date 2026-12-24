@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NYAYA-ANALYTICS | Empirical Legal & Policy Simulator (Natore Sadar)</title>
+<style>
+  body { background:#060913; color:#e2e8f0; font-family:Consolas,monospace; padding:18px; margin:0; }
+  header { display:flex; justify-content:space-between; border-bottom:1px solid #2563eb; padding-bottom:12px; margin-bottom:16px; flex-wrap:wrap; }
+  h1 { color:#60a5fa; font-size:1.35rem; margin:0; }
+  .grid { display:grid; grid-template-columns:1.25fr 1fr; gap:16px; }
+  @media(max-width:850px){ .grid{ grid-template-columns:1fr; } }
+  .card { background:#0f172a; border:1px solid #1e3a8a; border-radius:8px; padding:14px; }
+  canvas { width:100%; height:335px; background:#03060c; border:1px solid #1e3a8a; border-radius:6px; display:block; }
+  button { background:#2563eb; color:#fff; border:none; padding:9px 12px; font-weight:bold; border-radius:5px; cursor:pointer; margin:10px 6px 0 0; font-size:0.8rem; }
+  button.amber { background:#d97706; }
+  button.green { background:#059669; }
+  .box { background:#080d1a; border-left:4px solid #60a5fa; padding:9px; margin-bottom:9px; font-size:0.83rem; line-height:1.45; }
+</style>
+</head>
+<body>
+<header>
+  <div><h1>NYAYA-ANALYTICS // EMPIRICAL LEGAL & POLICY AUDITOR</h1><small style="color:#93c5fd;">Grounded in Natore Sadar Field Study (Chapters 4, 5, 6 & 7)</small></div>
+  <div style="text-align:right;color:#34d399;font-size:0.85rem;"><strong>Dev: Istiak Abir (ICE, BAUET)</strong><br><small style="color:#94a3b8;">Research: Sadika Sultana (Law & Justice, BAUET)</small></div>
+</header>
+<div class="grid">
+  <div class="card">
+    <canvas id="legalChart" width="560" height="335"></canvas>
+    <button onclick="renderView('BBS')">Ch.5: Violence Stats (72.6%)</button>
+    <button class="amber" onclick="renderView('CH4')">Ch.4: 9 Reasons & 70% Normalization</button>
+    <button class="green" onclick="renderView('WCRPA')">Ch.6 & 7: 180-Day Audit & Reforms</button>
+  </div>
+  <div class="card">
+    <div class="box" id="b1"><strong>CHAPTER 4 (STRUCTURAL FACTORS):</strong> 70% rural normalization, Dowry, Child Marriage & Employment Paradox</div>
+    <div class="box" id="b2" style="border-color:#38bdf8;"><strong>CHAPTER 5 (NATORE EMPIRICAL):</strong> 72.6% prevalence; 72.7% silent; Kanaikhali & Sadar Hospital cases</div>
+    <div class="box" id="b3" style="border-color:#ef4444;"><strong>CHAPTER 6 (WCRPA LOOPHOLES):</strong> 60+30d probe & 180d trial delays; only 8 OCCs nationwide</div>
+    <div class="box" id="b4" style="border-color:#10b981;"><strong>CHAPTER 7 (9 POLICY REFORMS):</strong> Fast-Track Tribunals, Forensic Tech, Safe Shelters & 109 Outreach</div>
+  </div>
+</div>
+<script>
+const c = document.getElementById('legalChart'), ctx = c.getContext('2d');
+function renderView(mode){
+  ctx.clearRect(0,0,560,335);
+  if(mode==='BBS'){
+    const stats = [
+      {lbl:'Control (55.4%)',val:55.4,col:'#3b82f6'},
+      {lbl:'Physical (49.6%)',val:49.6,col:'#ef4444'},
+      {lbl:'Mental (28.7%)',val:28.7,col:'#f59e0b'},
+      {lbl:'Sexual (27.3%)',val:27.3,col:'#a855f7'},
+      {lbl:'Economic (11.4%)',val:11.4,col:'#14b8a6'}
+    ];
+    ctx.fillStyle='#93c5fd'; ctx.fillText('CHAPTER 5.1: EMPIRICAL PREVALENCE BY TYPE (BBS / ASK DATA)', 65, 28);
+    stats.forEach((s,i)=>{
+      let x = 40 + i*102, h = s.val * 3.8, y = 275 - h;
+      ctx.fillStyle = s.col; ctx.fillRect(x, y, 54, h);
+      ctx.fillStyle = '#e2e8f0'; ctx.fillText(s.val+'%', x+8, y-8);
+      ctx.font = '10px Consolas'; ctx.fillText(s.lbl, x-4, 295); ctx.font = '12px Consolas';
+    });
+  } else if(mode==='CH4'){
+    ctx.fillStyle='#fbbf24'; ctx.fillText('CHAPTER 4.6 & 4.7: CORE REASONS & STRUCTURAL TRIGGERS', 70, 28);
+    const items = [
+      '1. Cultural Normalization: 70% rural women justify abuse (UNFPA)',
+      '2. Intersection of Dowry & Under-18 Child Marriage',
+      '3. Women Employment Paradox & Economic Dependency',
+      '4. Gender Inequality, Poverty & Lack of Legal Literacy',
+      '5. Polygamy & Misinterpretation of Religious Beliefs',
+      '6. Institutional Apathy ("Private Family Matters" Bias)'
+    ];
+    ctx.fillStyle='#e2e8f0';
+    items.forEach((txt, idx)=> ctx.fillText(txt, 45, 75 + idx*36));
+  } else {
+    ctx.fillStyle='#34d399'; ctx.fillText('CHAPTER 6 & 7: WCRPA SEC.18 TIMELINE & REFORM ROADMAP', 65, 28);
+    ctx.fillStyle='#1e293b'; ctx.fillRect(45,65,470,26);
+    ctx.fillStyle='#3b82f6'; ctx.fillRect(45,65,155,26); ctx.fillStyle='#fff'; ctx.fillText('60d+30d Probe',55,82);
+    ctx.fillStyle='#10b981'; ctx.fillRect(200,65,215,26); ctx.fillStyle='#fff'; ctx.fillText('180-Day Tribunal Trial',225,82);
+    ctx.fillStyle='#ef4444'; ctx.fillRect(415,65,100,26); ctx.fillStyle='#fff'; ctx.fillText('Backlog',432,82);
+
+    ctx.fillStyle='#fcd34d'; ctx.fillText('KEY THESIS REFORMS (SECTION 7.4):', 45, 130);
+    ctx.fillStyle='#cbd5e1';
+    ctx.fillText('• Special Fast-Track Courts & Strict Salish Mediation Curb', 45, 158);
+    ctx.fillText('• Standardized Hospital-to-Court Digital Forensic Evidence', 45, 184);
+    ctx.fillText('• State-Funded Safe Shelters & Economic Reintegration', 45, 210);
+    ctx.fillText('• Expanding Helpline 109 & Mobile Safety Tech Outreach', 45, 236);
+  }
+}
+renderView('BBS');
+</script>
+</body>
+</html>
